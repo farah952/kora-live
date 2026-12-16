@@ -87,8 +87,31 @@
               <p>تنتظر الجماهير مواجهة قوية تجمع ليدز يونايتد وليفربول ضمن الجولة الحالية من الدوري الإنجليزي الممتاز. تعرف هنا على موعد المباراة والقناة الناقلة وطريقة المتابعة.</p>
               <h2>موعد المباراة والقناة الناقلة</h2>
               <p>تقام المباراة اليوم، وتنقلها قناة بى ان سبورت 1 بتعليق عربي. يمكنك متابعة التفاصيل المحدثة في جدول المباريات بالصفحة الرئيسية.</p>
-              <div class="player-placeholder"><!-- Put your player iframe / embed here (SportGoP3 in the Blogger template). -->مكان مشغّل البث المباشر</div>
-              <h2>أبرز ما قبل اللقاء</h2>
+<div class="player-container">
+  <video id="livePlayer" controls playsinline autoplay muted style="width:100%; height:auto; border-radius:10px; background:#000;"></video>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<script>
+  (function() {
+    const video = document.getElementById('livePlayer');
+    const streamUrl = 'https://d2qh3gh0k5vp3v.cloudfront.net/v1/manifest/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-n6pess5lwbghr/4805da65-1f33-4fd1-b93b-d7d137dc31a9/2.m3u8';
+
+    if (Hls.isSupported()) {
+      const hls = new Hls();
+      hls.loadSource(streamUrl);
+      hls.attachMedia(video);
+      hls.on(Hls.Events.MANIFEST_PARSED, function() {
+        video.play().catch(() => {});
+      });
+    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+      // Safari / iOS يدعم HLS أصلياً
+      video.src = streamUrl;
+      video.addEventListener('loadedmetadata', function() {
+        video.play().catch(() => {});
+      });
+    }
+  })();
+</script>              <h2>أبرز ما قبل اللقاء</h2>
               <h3>حالة الفريقين</h3>
               <p>يدخل الفريقان المباراة بعد سلسلة من النتائج المتفاوتة، ويحتاج كل منهما إلى النقاط لتحسين موقعه في الجدول.</p>
               <h3>الغيابات المتوقعة</h3>
